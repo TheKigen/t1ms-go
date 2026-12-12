@@ -776,7 +776,9 @@ func TestHandleUDP_Heartbeat(t *testing.T) {
 
 	time.Sleep(50 * time.Millisecond)
 	_ = serverConn.Close()
-	<-errCh
+	if err := <-errCh; err != nil {
+		t.Errorf("handleUDP should return nil on close, got: %v", err)
+	}
 
 	_, total := svc.ServerCounts()
 	if total != 1 {
@@ -823,7 +825,9 @@ func TestHandleUDP_Query(t *testing.T) {
 	}
 
 	_ = serverConn.Close()
-	<-errCh
+	if err := <-errCh; err != nil {
+		t.Errorf("handleUDP should return nil on close, got: %v", err)
+	}
 }
 
 func TestHandleUDP_Query5Bytes(t *testing.T) {
@@ -853,7 +857,9 @@ func TestHandleUDP_Query5Bytes(t *testing.T) {
 
 	time.Sleep(50 * time.Millisecond)
 	_ = serverConn.Close()
-	<-errCh
+	if err := <-errCh; err != nil {
+		t.Errorf("handleUDP should return nil on close, got: %v", err)
+	}
 
 	_, client, found := svc.LastClient()
 	if !found {
@@ -880,7 +886,9 @@ func TestHandleUDP_InvalidType(t *testing.T) {
 
 	time.Sleep(50 * time.Millisecond)
 	_ = serverConn.Close()
-	<-errCh
+	if err := <-errCh; err != nil {
+		t.Errorf("handleUDP should return nil on close, got: %v", err)
+	}
 
 	if svc.InvalidPackets() != 1 {
 		t.Errorf("InvalidPackets = %d, want 1", svc.InvalidPackets())
@@ -904,7 +912,9 @@ func TestHandleUDP_TooShort(t *testing.T) {
 
 	time.Sleep(50 * time.Millisecond)
 	_ = serverConn.Close()
-	<-errCh
+	if err := <-errCh; err != nil {
+		t.Errorf("handleUDP should return nil on close, got: %v", err)
+	}
 
 	if svc.InvalidPackets() != 1 {
 		t.Errorf("InvalidPackets = %d, want 1", svc.InvalidPackets())
@@ -928,7 +938,9 @@ func TestHandleUDP_InvalidQueryLength(t *testing.T) {
 
 	time.Sleep(50 * time.Millisecond)
 	_ = serverConn.Close()
-	<-errCh
+	if err := <-errCh; err != nil {
+		t.Errorf("handleUDP should return nil on close, got: %v", err)
+	}
 
 	if svc.InvalidPackets() != 1 {
 		t.Errorf("InvalidPackets = %d, want 1", svc.InvalidPackets())
@@ -955,7 +967,9 @@ func TestHandleUDP_RateLimit(t *testing.T) {
 
 	time.Sleep(50 * time.Millisecond)
 	_ = serverConn.Close()
-	<-errCh
+	if err := <-errCh; err != nil {
+		t.Errorf("handleUDP should return nil on close, got: %v", err)
+	}
 
 	_, client, found := svc.LastClient()
 	if !found {
