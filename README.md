@@ -18,7 +18,7 @@ A Starsiege: Tribes (aka Tribes 1) master server written in Go.
 
 ## Requirements
 
-- Go 1.25 or later
+- Go 1.27 or later
 
 ## Building
 

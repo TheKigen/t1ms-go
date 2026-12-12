@@ -11,7 +11,7 @@ t1ms-go is a Starsiege: Tribes (Tribes 1) master server written in Go. It discov
 - **Build:** `go build ./cmd/t1ms/`
 - **Build all:** `go build ./...`
 - **Test:** `go test -v ./...`
-- **Lint:** `golangci-lint run --verbose` (CI uses v1.56.2)
+- **Lint:** `golangci-lint run --verbose` (CI uses the latest golangci-lint v2; linters are set in `.golangci.yml`)
 - **Run:** `go run ./cmd/t1ms/ -c config.xml` (`-k` flag for service/daemon mode)
 
 ## Architecture
@@ -33,4 +33,4 @@ XML-based config file with `master-config` (listen address, MOTD, peer masters, 
 
 ## CI
 
-GitHub Actions workflow runs golangci-lint then tests on Go 1.21/1.22 across macOS, Ubuntu, and Windows.
+GitHub Actions workflow runs golangci-lint then race-enabled tests on Go 1.27 across macOS, Ubuntu, and Windows.

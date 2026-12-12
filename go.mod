@@ -1,5 +1,5 @@
 module github.com/TheKigen/t1ms-go
 
-go 1.25
+go 1.27
 
 require github.com/TheKigen/t1net-go v0.3.2
