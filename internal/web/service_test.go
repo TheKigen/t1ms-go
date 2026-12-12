@@ -658,6 +658,63 @@ func TestBuildPages_WithValidatedServers(t *testing.T) {
 	}
 }
 
+// Player ping is published in milliseconds and must not be truncated to a
+// byte: pings above 255 ms were previously reported as 0.
+func TestBuildPages_PlayerPingMilliseconds(t *testing.T) {
+	webSvc, masterSvc := testWebSetup()
+
+	const addr = "5.6.7.8:28001"
+	addValidatedGameServer(masterSvc, addr)
+	masterSvc.RangeGameServers(func(key string, gs *master.GameServer) bool {
+		if key == addr {
+			gs.Mutex.Lock()
+			gs.Data.Players = []t1net.Player{
+				{Name: "HighPing", Team: 1, Score: "%n\tDiamond Sword\t  2\t%p\t%l", Ping: 300},
+				{Name: "LowPing", Team: 0, Score: "%n\tBlood Eagle\t  5\t%p\t%l", Ping: 40},
+			}
+			gs.Mutex.Unlock()
+		}
+		return true
+	})
+
+	webSvc.buildPages()
+
+	webSvc.mu.RLock()
+	defer webSvc.mu.RUnlock()
+
+	want := map[string]uint16{"HighPing": 300, "LowPing": 40}
+	check := func(format string, servers []Server) {
+		t.Helper()
+		if len(servers) != 1 {
+			t.Fatalf("%s: got %d servers, want 1", format, len(servers))
+		}
+		if len(servers[0].Players) != len(want) {
+			t.Fatalf("%s: got %d players, want %d", format, len(servers[0].Players), len(want))
+		}
+		for _, p := range servers[0].Players {
+			if p.Ping != want[p.Name] {
+				t.Errorf("%s: %s ping = %d, want %d", format, p.Name, p.Ping, want[p.Name])
+			}
+		}
+	}
+
+	var jsonResp struct {
+		Servers []Server `json:"servers"`
+	}
+	if err := json.Unmarshal(webSvc.serverPageJSON, &jsonResp); err != nil {
+		t.Fatalf("Failed to unmarshal servers JSON: %v", err)
+	}
+	check("JSON", jsonResp.Servers)
+
+	var xmlResp struct {
+		Servers []Server `xml:"server"`
+	}
+	if err := xml.Unmarshal(webSvc.serverPageXML, &xmlResp); err != nil {
+		t.Fatalf("Failed to unmarshal servers XML: %v", err)
+	}
+	check("XML", xmlResp.Servers)
+}
+
 func TestBuildPages_WithMasterServers(t *testing.T) {
 	cfg := &config.Config{}
 	cfg.Master.Name = "Test"

@@ -418,7 +418,7 @@
                 playerRows.push(expandScore(pl.score, {
                     "%n": pl.name,
                     "%t": plTeamName || String(pl.team),
-                    "%p": String(pl.ping * 4),
+                    "%p": String(pl.ping), // already milliseconds
                     "%l": String(pl.pl)
                 }));
             }
