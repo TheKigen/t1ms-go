@@ -658,8 +658,6 @@ func TestBuildPages_WithValidatedServers(t *testing.T) {
 	}
 }
 
-// Player ping is published in milliseconds and must not be truncated to a
-// byte: pings above 255 ms were previously reported as 0.
 func TestBuildPages_PlayerPingMilliseconds(t *testing.T) {
 	webSvc, masterSvc := testWebSetup()
 

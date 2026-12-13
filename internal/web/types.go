@@ -43,7 +43,7 @@ type Player struct {
 	Score   string   `xml:"score" json:"score"`
 	Team    uint8    `xml:"team,attr" json:"team"`
 	PL      uint8    `xml:"pl" json:"pl"`
-	Ping    uint16   `xml:"ping" json:"ping"` // milliseconds
+	Ping    uint16   `xml:"ping" json:"ping"`
 }
 
 type Server struct {
